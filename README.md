@@ -1,27 +1,28 @@
 # OpenClaw NightShift
 
-Windows 11 companion package for running the bundled OpenClaw source build with the NightShift launcher.
+Windows 11 companion package for running the bundled OpenClaw source build.
 
-## Current package
+## One-click API setup
 
-- Version: **v4.0.1**
-- Archive: `OpenClaw_NightShift_Integrated_Source_v4.0.1.zip`
-- The archive passed ZIP integrity testing (69,862 entries; no corrupt members found).
-- The bootstrap and documentation were updated for v4.0.1.
-- Windows PowerShell execution, full source compilation, live Gateway startup, and provider/model smoke tests are still pending on a Windows 11 machine.
+In the extracted package folder, double-click **ONE_CLICK_OPENCLAW.bat**. A small Windows window opens with a provider selector and a masked API-key field. Choose the provider, paste your key, and click **Start OpenClaw**. The launcher runs the bundled source bootstrap and then starts the Gateway and opens the dashboard.
 
-## Publish the full ZIP as a GitHub Release asset
+Supported provider key environment mappings:
+- Google Gemini: `GEMINI_API_KEY`
+- Groq: `GROQ_API_KEY`
+- OpenRouter: `OPENROUTER_API_KEY`
+- OpenAI: `OPENAI_API_KEY`
+- Anthropic: `ANTHROPIC_API_KEY`
 
-The full ZIP is a large binary archive and is not stored in this repository's source history. The connected GitHub file tools can update text/source files, but do not expose the binary release-asset upload operation.
+The optional remember checkbox stores the key encrypted using Windows DPAPI for the current Windows account. The key is not included in the archive or source code and is not printed to logs. Uncheck it to use the key only for the current launch.
 
-To publish the archive from a Windows PC with GitHub CLI installed and authenticated, run this from the folder containing the ZIP:
+## Package status
 
-```powershell
-gh release create v4.0.1 .\OpenClaw_NightShift_Integrated_Source_v4.0.1.zip --repo kalyansorout101-ctrl/OpenClaw --title "OpenClaw NightShift v4.0.1" --notes "Integrated source package. ZIP integrity checked; Windows runtime and live Gateway tests remain outstanding."
-```
+- Version: **v4.0.2**
+- ZIP integrity checked; no corrupt archive entries.
+- Windows PowerShell execution, complete source compilation, live Gateway startup, and provider/model smoke tests still need to be run on a Windows 11 machine.
 
-If the release does not exist, this command creates it and uploads the ZIP as a release asset.
+## Full ZIP release
 
-## Important
+The full ZIP is a large binary archive and is not stored in this repository's source history. The connected GitHub file tools can update text/source files but do not expose binary release-asset upload.
 
 Do not describe this as a tested Windows installer until the Windows build and live Gateway checks have passed.
